@@ -12,7 +12,6 @@ export interface Persona {
   /** the two big letters left of your name in the hero */
   monogram: string;
   role: string;
-  tagline: string;
   note: string;
   heroLabel: string;
   /** the big statement in the About section, one entry per line */
