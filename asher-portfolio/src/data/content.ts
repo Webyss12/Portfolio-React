@@ -7,15 +7,17 @@ export const PERSONA: Persona = {
   lastName: 'Quinañola', // add a surname here if you want it in the big hero name
   monogram: 'RQ', // Embedded Systems. Use any two letters you like.
   role: 'Full Stack Developer',
-tagline: 'I develop a local AI library chatbot with LLMs, semantic search and a Flask backend.',
   note: 'Student developer in Cebu, learning backend development.',
   heroLabel: 'Cebu, Philippines / Embedded & web / 001',
   statement: [
-  'Fourth-year BS Information Technology student at Cebu Technological',
-  'University Ginatilan Extension Campus, passionate about embedded systems, web',
-  'development, and backend engineering. Skilled at bridging hardware',
-  'and software, with a strong commitment to continuous learning',
-  'through hands-on projects and self-study.',
+  'An aspiring fourth-year BS Information Technology student at Cebu Technological',
+  'University, Ginatilan Extension Campus, with a strong interest in web',
+  'development, backend engineering, and artificial intelligence. I have',
+  'hands-on experience developing web applications, integrating large',
+  'language models, and implementing retrieval-augmented generation (RAG).',
+  'I continuously strengthen my technical skills through practical projects',
+  'and self-directed learning, with a focus on building reliable and',
+  'functional software solutions.',
 ],
   intro:
     'I connect hardware, cloud services and web interfaces into systems that work as a whole. I study at Cebu Technological University, Ginatilan Extension Campus, and build projects on the side.',
@@ -36,7 +38,7 @@ export const ASSETS: Assets = {
   chatbot: '/chatbot.png',
   waterworks: null,
   fileserver: null,
-  portfolio: null,
+  portfolio: '/portfolio.png',
 };
 
 // TODO: years are set to 2026 as a placeholder. Change each to the year you really built it.
@@ -83,16 +85,18 @@ export const PROJECTS: Project[] = [
   summary: 'A library assistant that helps students and teachers find books. It runs a small language model locally with Ollama, so no cloud AI service is needed.',
   challenge: 'Small language models make up books. The chatbot must recommend only books that really exist in the library.',
   approach:
-    'Each question becomes an embedding with FastEmbed (BAAI/bge-small-en-v1.5), and cosine similarity finds the closest books in the catalog. Only those books are passed to the model as a strict whitelist, so it cannot recommend anything else. Answers stream to a vanilla JavaScript frontend with server-sent events, and a semantic cache returns saved answers for similar first questions. The books are in a JSON file for now, and PostgreSQL is the planned next step.',
+    'A retrieval-augmented generation (RAG) pipeline grounds every answer in the library catalog. Each question becomes an embedding with FastEmbed (BAAI/bge-small-en-v1.5), and cosine similarity retrieves the closest books from PostgreSQL. Only those books are passed to a local Qwen 3.5 model running on Ollama as a strict whitelist, so it cannot recommend anything else. A Flask backend streams answers to a vanilla JavaScript frontend with server-sent events, and a semantic cache returns saved answers for similar first questions.',
   deliverables: [
+    'RAG pipeline over the library catalog',
     'Flask API with streaming chat',
-    'Semantic book search',
+    'Semantic book search with FastEmbed',
+    'PostgreSQL book database',
     'Whitelist prompt design',
     'Semantic response cache',
     'Chat frontend',
   ],
   coverKey: 'chatbot',
-  projectType: 'Personal project',
+  projectType: 'Capstone project',
   featuredLines: ['LOCAL AI', 'CHATBOT'],
   caption: 'Local Library Assistant',
 },
@@ -109,7 +113,7 @@ export const PROJECTS: Project[] = [
       'SQL queries against the MySQL database used by the Django system produce the consumption report. I learned SQL fundamentals while building it.',
     deliverables: ['SQL queries', 'Consumption report'],
     coverKey: 'waterworks',
-    projectType: 'Data project',
+    projectType: 'Maintained project',
   },
   {
     id: '05',
@@ -147,7 +151,7 @@ export const SERVICES: Service[] = [
   {
     id: '01',
     title: 'AI & Search',
-    stack: ['Ollama', 'Qwen 3.5', 'FastEmbed', 'Semantic search'],
+    stack: ['Ollama', 'LLMs', 'RAG', 'Hugging Face'],
     text: 'Running small language models locally and grounding their answers in real data, so the chatbot recommends only books the library actually has.',
     usedIn: 'Local Library Chatbot.',
   },

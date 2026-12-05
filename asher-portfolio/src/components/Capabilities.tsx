@@ -10,8 +10,8 @@ export function Capabilities() {
   const [open, setOpen] = useState<string[]>([]);
   const toggle = (id: string) => setOpen((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
 
-  const line1 = 'FROM CIRCUIT BOARD';
-  const line2 = 'TO BROWSER.';
+const line1 = 'BUILDING SYSTEMS';
+const line2 = 'END TO END.';
 
   return (
     <section

@@ -301,7 +301,7 @@ export function Hero({ modalOpen, onIntroStart }: HeroProps) {
         className={`absolute bottom-10 left-[3%] z-[2] w-[420px] max-w-[94%] text-[18px] leading-snug text-white max-[901px]:text-base max-[561px]:bottom-[105px] ${notes.cls}`}
         style={notes.style}
       >
-        <p>• {PERSONA.tagline}</p>
+
         <p className="mt-1 text-muted-2">• {PERSONA.note}</p>
       </div>
 

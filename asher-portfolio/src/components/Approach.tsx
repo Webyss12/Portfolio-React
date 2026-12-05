@@ -77,7 +77,7 @@ export function Approach() {
 
       <h2
         ref={areaRef}
-        className="relative mt-[65px] font-display text-[length:clamp(30px,6.7cqw,96px)] font-medium leading-[.98] tracking-[-.04em] max-[561px]:mt-[45px] max-[561px]:text-[length:clamp(30px,9cqw,47px)]"
+        className="relative mt-[65px] max-w-[26em] font-display text-[length:clamp(24px,3.2cqw,52px)] font-medium leading-[1.08] tracking-[-.03em] max-[561px]:mt-[45px] max-[561px]:text-[length:clamp(20px,6cqw,28px)]"
       >
         {PERSONA.statement.map((line, i) => (
           <span key={line} className="-mb-[.08em] block overflow-hidden pb-[.08em]">
